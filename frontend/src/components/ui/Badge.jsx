@@ -3,6 +3,7 @@ const TONES = {
   teal: { chip: 'bg-teal-bg text-teal-text', dot: 'bg-teal' },
   amber: { chip: 'bg-amber-bg text-amber-text', dot: 'bg-amber' },
   rose: { chip: 'bg-rose-bg text-rose-text', dot: 'bg-danger' },
+  danger: { chip: 'bg-danger/10 text-danger', dot: 'bg-danger' },
   neutral: { chip: 'bg-chip text-body', dot: 'bg-muted' },
 }
 
