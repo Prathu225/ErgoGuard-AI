@@ -55,6 +55,12 @@
   --height-topbar: 71px;
   --container-content: 1440px;
 
+  /* Spacing aliases */
+  --spacing-topbar: var(--height-topbar);
+  --spacing-sidebar: var(--width-sidebar);
+
+
+
   /* Type scale: size, line height and letter spacing */
   --text-display: 1.5rem;
   --text-display--line-height: 2rem;
