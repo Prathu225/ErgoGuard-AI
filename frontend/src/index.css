@@ -1,111 +1,96 @@
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+@import "tailwindcss";
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+/*
+ * ErgoGuard AI design tokens, taken from the Figma file.
+ * Light mode only. Utilities are generated from these names, for example
+ * bg-canvas, text-ink, rounded-card, shadow-card, font-heading, text-title.
+ */
+@theme {
+  /* Font families */
+  --font-heading: "Mulish", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Spline Sans Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  /* Brand */
+  --color-brand: #770737;
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+  /* Neutrals */
+  --color-ink: #0f172a;
+  --color-body: #475569;
+  --color-muted: #64748b;
+  --color-line: #e2e8f0;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f8fafc;
+  --color-canvas: #f5f7fc;
+  --color-chip: #f1f5f9;
+
+  /* Status palettes: tinted background, solid accent, and text */
+  --color-success-bg: #dcfce7;
+  --color-success: #15803d;
+  --color-success-text: #166534;
+
+  --color-teal-bg: #ccfbf1;
+  --color-teal: #006a61;
+  --color-teal-text: #115e59;
+
+  --color-amber-bg: #fef3c7;
+  --color-amber: #b45309;
+  --color-amber-text: #78350f;
+
+  --color-rose-bg: #ffd9e0;
+  --color-rose-text: #3f0019;
+
+  --color-danger: #ba1a1a;
+
+  /* Corner radii */
+  --radius-card: 16px;
+  --radius-tile: 12px;
+  --radius-control: 8px;
+
+  /* Elevation */
+  --shadow-card: 0 1px 1px rgb(0 0 0 / 0.05);
+
+  /* Layout */
+  --width-sidebar: 256px;
+  --height-topbar: 71px;
+  --container-content: 1440px;
+
+  /* Type scale: size, line height and letter spacing */
+  --text-display: 1.5rem;
+  --text-display--line-height: 2rem;
+  --text-display--letter-spacing: -0.25px;
+
+  --text-title: 1.25rem;
+  --text-title--line-height: 1.75rem;
+  --text-title--letter-spacing: -0.15px;
+
+  --text-heading: 1.125rem;
+  --text-heading--line-height: 1.5rem;
+  --text-heading--letter-spacing: -0.15px;
+
+  --text-subheading: 1rem;
+  --text-subheading--line-height: 1.375rem;
+
+  --text-lead: 0.9375rem;
+  --text-lead--line-height: 1.375rem;
+
+  --text-ui: 0.875rem;
+  --text-ui--line-height: 1.25rem;
+
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.125rem;
+
+  --text-label: 0.75rem;
+  --text-label--line-height: 1rem;
+  --text-label--letter-spacing: 0.2px;
 }
 
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+    color-scheme: light;
   }
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
+  body {
+    @apply bg-canvas font-sans text-body antialiased;
   }
-}
-
-body {
-  margin: 0;
-}
-
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
-
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
-}
-
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
 }

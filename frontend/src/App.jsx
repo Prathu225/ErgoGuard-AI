@@ -1,121 +1,59 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useEffect, useState } from 'react'
 
+// Foundation placeholder. Dashboard pages are built in a later phase.
+// It checks the backend through the Vite proxy (/api/health -> /health).
 function App() {
-  const [count, setCount] = useState(0)
+  const [backend, setBackend] = useState({ status: 'checking' })
+
+  useEffect(() => {
+    const controller = new AbortController()
+
+    fetch('/api/health', { signal: controller.signal })
+      .then((response) => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`)
+        return response.json()
+      })
+      .then((data) => setBackend({ status: 'ok', data }))
+      .catch((error) => {
+        if (error.name !== 'AbortError') {
+          setBackend({ status: 'error', message: error.message })
+        }
+      })
+
+    return () => controller.abort()
+  }, [])
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <main className="mx-auto flex min-h-svh max-w-content flex-col justify-center gap-6 px-8 py-12">
+      <div>
+        <h1 className="font-heading text-display font-bold text-ink">ErgoGuard AI</h1>
+        <p className="mt-2 text-lead text-body">Sit Smart. Work Healthy.</p>
+      </div>
 
-      <div className="ticks"></div>
+      <section className="rounded-card border border-line bg-surface p-6 shadow-card">
+        <h2 className="font-heading text-heading font-bold text-ink">Frontend foundation</h2>
+        <p className="mt-1 text-caption text-body">
+          Tailwind CSS v4, design tokens, and fonts are configured.
+        </p>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
+        <div className="mt-4 flex items-center gap-3 rounded-control bg-surface-subtle p-3">
+          <span className="text-ui font-semibold text-ink">Backend</span>
+          {backend.status === 'checking' && (
+            <span className="text-caption text-muted">Checking /api/health...</span>
+          )}
+          {backend.status === 'ok' && (
+            <span className="rounded-full bg-success-bg px-2.5 py-1 text-label font-semibold text-success-text">
+              {backend.data.status}
+            </span>
+          )}
+          {backend.status === 'error' && (
+            <span className="rounded-full bg-rose-bg px-2.5 py-1 text-label font-semibold text-rose-text">
+              Unreachable: {backend.message}
+            </span>
+          )}
         </div>
       </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+    </main>
   )
 }
 
