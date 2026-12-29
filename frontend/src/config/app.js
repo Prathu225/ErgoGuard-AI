@@ -14,3 +14,6 @@ export const MONITORING_STATUS = {
   paused: 'paused',
   error: 'error',
 }
+
+// Every monitoring state in this phase is simulated. The label in the UI says so.
+export const MONITORING_MODE = 'mock'

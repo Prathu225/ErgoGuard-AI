@@ -2,13 +2,14 @@ import { useEffect, useState } from 'react'
 import { Outlet, useLocation } from 'react-router'
 import Sidebar from '../components/layout/Sidebar'
 import TopBar from '../components/layout/TopBar'
-import { MONITORING_STATUS } from '../config/app'
+import { useMonitoring } from '../features/monitoring/useMonitoring'
 import { getPageTitle } from '../config/navigation'
 import { useMediaQuery } from '../hooks/useMediaQuery'
 
-// Shell for every authenticated page: top bar, sidebar, and the routed content.
-export default function AppLayout({ monitoringStatus = MONITORING_STATUS.inactive }) {
+// Shell for every page: top bar, sidebar, and the routed content.
+export default function AppLayout() {
   const { pathname } = useLocation()
+  const { status: monitoringStatus } = useMonitoring()
   const isDesktop = useMediaQuery('(min-width: 1024px)')
   const [menuOpen, setMenuOpen] = useState(false)
 
