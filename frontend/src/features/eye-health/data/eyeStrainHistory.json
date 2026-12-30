@@ -1,0 +1,22 @@
+{
+  "meta": {
+    "source": "mock",
+    "description": "Daily eye strain index history (0 to 100). Mock data for UI testing only."
+  },
+  "history": [
+    { "date": "2026-12-17", "strainIndex": 22 },
+    { "date": "2026-12-18", "strainIndex": 19 },
+    { "date": "2026-12-19", "strainIndex": 26 },
+    { "date": "2026-12-20", "strainIndex": 18 },
+    { "date": "2026-12-21", "strainIndex": 21 },
+    { "date": "2026-12-22", "strainIndex": 15 },
+    { "date": "2026-12-23", "strainIndex": 18 },
+    { "date": "2026-12-24", "strainIndex": 24 },
+    { "date": "2026-12-25", "strainIndex": 31 },
+    { "date": "2026-12-26", "strainIndex": 27 },
+    { "date": "2026-12-27", "strainIndex": 20 },
+    { "date": "2026-12-28", "strainIndex": 17 },
+    { "date": "2026-12-29", "strainIndex": 23 },
+    { "date": "2026-12-30", "strainIndex": 24 }
+  ]
+}
