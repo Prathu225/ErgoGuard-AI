@@ -9,8 +9,8 @@ const VARIANTS = {
 }
 
 const SIZES = {
-  md: 'h-10 px-4',
-  sm: 'h-8 px-3 text-caption',
+  md: 'h-11 px-4 md:h-10',
+  sm: 'h-11 px-3 text-caption md:h-8',
 }
 
 // Shared by <Button> and link-styled actions so both look identical.

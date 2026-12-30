@@ -57,6 +57,7 @@ export default function HealthSummaryGrid({ summary, monitoredMinutes, sessions 
 
       <SummaryMetricCard
         title="Break reminder"
+        className="sm:last:col-span-2 lg:last:col-span-1"
         value={summary.nextBreak.value}
         detail="Recommended interval"
         visual={

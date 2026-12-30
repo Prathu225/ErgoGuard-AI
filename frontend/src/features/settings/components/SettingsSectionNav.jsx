@@ -9,7 +9,7 @@ export default function SettingsSectionNav({ sections }) {
           <li key={section.id} className="shrink-0">
             <a
               href={`#${section.id}`}
-              className={`inline-flex h-9 items-center rounded-control px-3 text-ui font-semibold text-body transition-colors hover:bg-chip hover:text-ink motion-reduce:transition-none ${FOCUS_RING}`}
+              className={`inline-flex h-11 items-center rounded-control px-3 md:h-9 text-ui font-semibold text-body transition-colors hover:bg-chip hover:text-ink motion-reduce:transition-none ${FOCUS_RING}`}
             >
               {section.label}
             </a>

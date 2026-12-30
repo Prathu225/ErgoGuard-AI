@@ -30,7 +30,7 @@ export default function QuickTipCard({ tip }) {
 
       <Link
         to={tip.linkTo}
-        className={`mt-auto inline-flex items-center gap-2 self-start pt-5 text-ui font-semibold text-brand underline-offset-4 hover:underline ${FOCUS_RING} rounded-control`}
+        className={`mt-auto inline-flex min-h-11 items-center gap-2 self-start pt-5 text-ui font-semibold text-brand underline-offset-4 hover:underline md:min-h-0 ${FOCUS_RING} rounded-control`}
       >
         {tip.linkLabel}
         <ArrowRightIcon className="size-4" />

@@ -22,7 +22,7 @@ export default function TextField({ id, label, value, onChange, type = 'text', h
         maxLength={maxLength}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy}
-        className={`h-10 w-full rounded-control border bg-surface px-3 text-ui text-ink placeholder:text-muted disabled:cursor-not-allowed disabled:opacity-50 ${
+        className={`h-11 w-full rounded-control border bg-surface px-3 text-ui text-ink placeholder:text-muted md:h-10 disabled:cursor-not-allowed disabled:opacity-50 ${
           error ? 'border-danger' : 'border-line'
         } ${FOCUS_RING}`}
       />
