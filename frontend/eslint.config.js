@@ -5,7 +5,8 @@ import reactRefresh from 'eslint-plugin-react-refresh'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores(['dist']),
+  // Generated third-party MediaPipe runtime (copied by scripts/copy-mediapipe-wasm.mjs) is not linted.
+  globalIgnores(['dist', 'public/mediapipe/wasm']),
   {
     files: ['**/*.{js,jsx}'],
     extends: [
