@@ -4,12 +4,9 @@ import Button from '../../../components/ui/Button'
 import Card from '../../../components/ui/Card'
 import { PostureIcon, StopIcon } from '../../../components/icons/Icons'
 import { DELEGATE_LABEL, POSE_MODEL_STATUS } from '../config/poseModelStatus'
-import { usePoseLandmarker } from '../hooks/usePoseLandmarker'
-
 // Loads and releases the Pose Landmarker. The model is only loaded when the user asks for it.
-export default function PoseModelPanel() {
+export default function PoseModelPanel({ pose }) {
   const titleId = useId()
-  const pose = usePoseLandmarker()
   const status = POSE_MODEL_STATUS[pose.status]
   const isLoading = pose.status === 'loading'
   const isReady = pose.status === 'ready'

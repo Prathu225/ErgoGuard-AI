@@ -1,19 +1,36 @@
-import { useId } from 'react'
+import { useEffect, useId, useRef } from 'react'
 import Button from '../../../components/ui/Button'
 import Card from '../../../components/ui/Card'
 import { PlayIcon, StopIcon } from '../../../components/icons/Icons'
 import { CAMERA_STATUS } from '../config/cameraStatus'
 import { useCamera } from '../hooks/useCamera'
+import { useBodyLandmarks } from '../../pose/hooks/useBodyLandmarks'
+import LandmarkOverlay from '../../pose/components/LandmarkOverlay'
+import LandmarkReadout from '../../pose/components/LandmarkReadout'
 import CameraPreview from './CameraPreview'
 import CameraStatusDetails from './CameraStatusDetails'
 
 // Live webcam preview with Start and Stop controls. The camera runs only after the user presses Start.
-export default function CameraPanel() {
+// When the page passes the pose state, body landmarks are detected on the live frames and drawn over them.
+export default function CameraPanel({ pose = null, onLandmarks = null }) {
   const titleId = useId()
   const camera = useCamera()
   const status = CAMERA_STATUS[camera.status]
   const isActive = camera.status === 'active'
   const isStarting = camera.status === 'starting'
+  const overlayRef = useRef(null)
+  const landmarks = useBodyLandmarks({
+    videoRef: camera.videoRef,
+    canvasRef: overlayRef,
+    isActive,
+    landmarker: pose?.landmarker ?? null,
+  })
+  const { subscribe } = landmarks
+
+  useEffect(() => {
+    if (!onLandmarks) return undefined
+    return subscribe(onLandmarks)
+  }, [subscribe, onLandmarks])
 
   return (
     <Card as="section" aria-labelledby={titleId} className="flex flex-col gap-5">
@@ -39,8 +56,13 @@ export default function CameraPanel() {
           videoRef={camera.videoRef}
           isActive={isActive}
           placeholderText={status.label}
-        />
-        <CameraStatusDetails status={status} detail={camera.detail} />
+        >
+          {pose && <LandmarkOverlay canvasRef={overlayRef} />}
+        </CameraPreview>
+        <div className="flex flex-col gap-5">
+          <CameraStatusDetails status={status} detail={camera.detail} />
+          {pose && <LandmarkReadout view={landmarks.view} />}
+        </div>
       </div>
     </Card>
   )

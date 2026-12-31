@@ -10,7 +10,7 @@ import { recordPoseLifecycle } from '../lib/poseLifecycle'
  * Detection itself is not run here. getLandmarker() is for the detection tasks that come later.
  */
 export function usePoseLandmarker() {
-  const [state, setState] = useState({ status: 'idle', delegate: null, error: null })
+  const [state, setState] = useState({ status: 'idle', delegate: null, error: null, landmarker: null })
   const landmarkerRef = useRef(null)
   const loadControllerRef = useRef(null)
   const mountedRef = useRef(false)
@@ -27,7 +27,7 @@ export function usePoseLandmarker() {
     loadControllerRef.current?.abort()
     loadControllerRef.current = null
     closeLandmarker()
-    setState({ status: 'idle', delegate: null, error: null })
+    setState({ status: 'idle', delegate: null, error: null, landmarker: null })
   }, [closeLandmarker])
 
   const load = useCallback(async () => {
@@ -35,7 +35,7 @@ export function usePoseLandmarker() {
 
     const controller = new AbortController()
     loadControllerRef.current = controller
-    setState({ status: 'loading', delegate: null, error: null })
+    setState({ status: 'loading', delegate: null, error: null, landmarker: null })
 
     try {
       const { landmarker, delegate } = await createPoseLandmarker({ signal: controller.signal })
@@ -49,11 +49,11 @@ export function usePoseLandmarker() {
 
       landmarkerRef.current = landmarker
       recordPoseLifecycle('created', { delegate })
-      setState({ status: 'ready', delegate, error: null })
+      setState({ status: 'ready', delegate, error: null, landmarker })
     } catch (error) {
       if (controller.signal.aborted || error.name === 'AbortError') return
       const modelError = error instanceof PoseModelError ? error : new PoseModelError(POSE_MODEL_ERROR.INIT, error)
-      setState({ status: 'error', delegate: null, error: modelError })
+      setState({ status: 'error', delegate: null, error: modelError, landmarker: null })
     } finally {
       if (loadControllerRef.current === controller) loadControllerRef.current = null
     }
@@ -75,6 +75,7 @@ export function usePoseLandmarker() {
     status: state.status,
     delegate: state.delegate,
     error: state.error,
+    landmarker: state.landmarker,
     load,
     release,
     getLandmarker,
