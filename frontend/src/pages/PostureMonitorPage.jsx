@@ -1,5 +1,6 @@
 import ContentGrid from '../components/layout/ContentGrid'
 import PageContainer from '../components/layout/PageContainer'
+import CameraPanel from '../features/camera/components/CameraPanel'
 import PostureChecklist from '../features/posture/components/PostureChecklist'
 import PostureMetricsRow from '../features/posture/components/PostureMetricsRow'
 import PostureSimulationControl from '../features/posture/components/PostureSimulationControl'
@@ -14,6 +15,8 @@ export default function PostureMonitorPage() {
     <PageContainer>
       <div className="flex flex-col gap-6 lg:gap-8">
         <SimulationNotice />
+
+        <CameraPanel />
 
         <ContentGrid className="items-stretch">
           <div className="col-span-full xl:col-span-8">

@@ -8,8 +8,8 @@ export default function SimulationNotice() {
       <div className="min-w-0">
         <p className="text-ui font-semibold text-ink">Simulated posture data</p>
         <p className="mt-1 text-caption text-body">
-          This page shows mock data for UI testing. Actual AI posture detection is not implemented yet,
-          and the camera is not accessed.
+          This page shows mock posture data for UI testing. Actual AI posture detection is not implemented yet.
+          The camera preview below runs only when you start it, and nothing is analysed.
         </p>
       </div>
       <Badge tone="amber" className="self-start sm:self-center">Mock data</Badge>

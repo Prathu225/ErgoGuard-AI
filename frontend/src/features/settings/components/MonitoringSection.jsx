@@ -63,11 +63,11 @@ export default function MonitoringSection({ draft, update }) {
       <SettingRow
         id="monitoring-camera"
         title="Camera"
-        description="Camera access is not used in this phase. No video is recorded or analysed."
+        description="The live preview on the Posture Monitor page runs only when you start it. No video is recorded or analysed."
       >
         <div className="flex items-center gap-3 text-ui text-body">
           <CameraIcon className="size-5 shrink-0" />
-          <Badge tone="neutral">Not in use</Badge>
+          <Badge tone="neutral">Preview only</Badge>
         </div>
       </SettingRow>
     </SettingsSection>
