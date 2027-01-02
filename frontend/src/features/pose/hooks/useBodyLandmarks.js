@@ -15,7 +15,7 @@ const INITIAL_VIEW = { phase: 'waiting', personDetected: false, keyLandmarks: nu
  * - Repeated errors stop detection (see CONSECUTIVE_ERROR_LIMIT) rather than failing on every frame.
  * Returns the readout view, plus subscribe() and getLatest() for code that needs the coordinates.
  */
-export function useBodyLandmarks({ videoRef, canvasRef, isActive, landmarker }) {
+export function useBodyLandmarks({ videoRef, canvasRef, isActive, landmarker, enabled = true }) {
   const [state, setState] = useState(INITIAL_VIEW)
   const latestRef = useRef(null)
   const listenersRef = useRef(new Set())
@@ -32,7 +32,7 @@ export function useBodyLandmarks({ videoRef, canvasRef, isActive, landmarker }) 
   useEffect(() => {
     const video = videoRef.current
     const canvas = canvasRef.current
-    if (!isActive || !landmarker || !video) return undefined
+    if (!enabled || !isActive || !landmarker || !video) return undefined
 
     let stopped = false
     let frameHandle = null
@@ -137,12 +137,15 @@ export function useBodyLandmarks({ videoRef, canvasRef, isActive, landmarker }) 
       clearCanvas(canvas)
       latestRef.current = null
       recordPoseLifecycle('detection-stopped')
+      // A restart must not show the phase from the previous run until a new frame has been processed.
+      setState(INITIAL_VIEW)
     }
-  }, [isActive, landmarker, videoRef, canvasRef])
+  }, [enabled, isActive, landmarker, videoRef, canvasRef])
 
   // The readout reflects why detection is not running, even if the last run left a different phase.
   let view = state
   if (!isActive) view = { ...state, phase: 'camera-off' }
+  else if (!enabled) view = { ...state, phase: 'paused' }
   else if (!landmarker) view = { ...state, phase: 'model-off' }
 
   return { view, subscribe, getLatest }

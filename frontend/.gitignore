@@ -25,3 +25,6 @@ dist-ssr
 
 # MediaPipe WASM runtime is copied from node_modules by scripts/copy-mediapipe-wasm.mjs
 /public/mediapipe/wasm/
+
+# Bundled output of the posture unit tests (npm run test:posture)
+/.test-build/

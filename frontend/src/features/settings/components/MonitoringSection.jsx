@@ -63,7 +63,7 @@ export default function MonitoringSection({ draft, update }) {
       <SettingRow
         id="monitoring-camera"
         title="Camera"
-        description="The live preview on the Posture Monitor page runs only when you start it. No video is recorded or analysed."
+        description="The live preview on the Posture Monitor page runs only when you start it. Video is not recorded or uploaded."
       >
         <div className="flex items-center gap-3 text-ui text-body">
           <CameraIcon className="size-5 shrink-0" />

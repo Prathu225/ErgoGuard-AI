@@ -12,7 +12,12 @@ import CameraStatusDetails from './CameraStatusDetails'
 
 // Live webcam preview with Start and Stop controls. The camera runs only after the user presses Start.
 // When the page passes the pose state, body landmarks are detected on the live frames and drawn over them.
-export default function CameraPanel({ pose = null, onLandmarks = null }) {
+export default function CameraPanel({
+  pose = null,
+  onLandmarks = null,
+  onDetectionPhase = null,
+  analysisEnabled = true,
+}) {
   const titleId = useId()
   const camera = useCamera()
   const status = CAMERA_STATUS[camera.status]
@@ -24,6 +29,7 @@ export default function CameraPanel({ pose = null, onLandmarks = null }) {
     canvasRef: overlayRef,
     isActive,
     landmarker: pose?.landmarker ?? null,
+    enabled: analysisEnabled,
   })
   const { subscribe } = landmarks
 
@@ -31,6 +37,11 @@ export default function CameraPanel({ pose = null, onLandmarks = null }) {
     if (!onLandmarks) return undefined
     return subscribe(onLandmarks)
   }, [subscribe, onLandmarks])
+
+  const detectionPhase = landmarks.view.phase
+  useEffect(() => {
+    if (onDetectionPhase) onDetectionPhase(detectionPhase)
+  }, [detectionPhase, onDetectionPhase])
 
   return (
     <Card as="section" aria-labelledby={titleId} className="flex flex-col gap-5">

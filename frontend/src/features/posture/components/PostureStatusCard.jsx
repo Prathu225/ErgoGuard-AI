@@ -5,7 +5,11 @@ import IconTile from '../../../components/ui/IconTile'
 
 // Main status display. The status and feedback sit in one live region, so screen readers
 // announce the new state and message whenever the simulated posture changes.
-export default function PostureStatusCard({ presentation, simulatedState }) {
+export default function PostureStatusCard({
+  presentation,
+  simulatedState,
+  caption = 'Simulated state, no camera input',
+}) {
   const titleId = useId()
   const { Icon } = presentation
 
@@ -18,7 +22,7 @@ export default function PostureStatusCard({ presentation, simulatedState }) {
     >
       <div>
         <h2 id={titleId} className="font-heading text-heading font-bold text-ink">Current posture</h2>
-        <p className="mt-1 text-caption text-muted">Simulated state, no camera input</p>
+        <p className="mt-1 text-caption text-muted">{caption}</p>
       </div>
 
       <div className="flex flex-col gap-5 sm:flex-row sm:items-center">

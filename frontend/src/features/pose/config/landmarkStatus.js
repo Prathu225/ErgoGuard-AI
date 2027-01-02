@@ -1,5 +1,10 @@
 // Status presentation for the body landmark readout. Tones use the shared Badge tones.
 export const LANDMARK_STATUS = {
+  paused: {
+    label: 'Detection paused',
+    tone: 'neutral',
+    description: 'Live analysis is off while simulated data is selected. Choose Live camera to analyse posture again.',
+  },
   'camera-off': {
     label: 'Camera is off',
     tone: 'neutral',

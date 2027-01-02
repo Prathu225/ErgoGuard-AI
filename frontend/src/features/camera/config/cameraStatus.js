@@ -3,7 +3,7 @@ export const CAMERA_STATUS = {
   idle: {
     label: 'Camera not started',
     tone: 'neutral',
-    description: 'Start the camera to preview your webcam. Nothing is recorded or analysed.',
+    description: 'Start the camera to preview your webcam. Video is not recorded.',
   },
   starting: {
     label: 'Requesting camera access',
@@ -30,4 +30,4 @@ export const CAMERA_STATUS = {
 }
 
 export const CAMERA_PRIVACY_NOTE =
-  'Video stays in this browser tab. Nothing is uploaded, recorded, or analysed in this phase.'
+  'Video stays in this browser tab and is not recorded or uploaded by ErgoGuard. Body landmarks are analysed in this browser only.'
